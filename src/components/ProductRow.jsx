@@ -1,7 +1,13 @@
 import React from 'react';
 import { formatPrice, getCategoryName, getStatusLabel } from '../utils/format.js';
 
-export default function ProductRow({ product, categories = [] }) {
+export default function ProductRow({
+  product,
+  categories = [],
+  onEdit,
+  onDelete,
+  deleting = false,
+}) {
   const isOut = Number(product.stock) === 0;
   const isActive = product.status === 'active';
 
@@ -22,7 +28,26 @@ export default function ProductRow({ product, categories = [] }) {
           {getStatusLabel(product.status)}
         </span>
       </td>
-      <td data-label="Thao tác"></td>
+      <td data-label="Thao tác" className="actions">
+        <button
+          type="button"
+          className="btn-sm"
+          data-testid="edit-button"
+          onClick={() => onEdit && onEdit(product)}
+          disabled={deleting}
+        >
+          Sửa
+        </button>
+        <button
+          type="button"
+          className="btn-sm btn-del"
+          data-testid="delete-button"
+          onClick={() => onDelete && onDelete(product)}
+          disabled={deleting}
+        >
+          Xoá
+        </button>
+      </td>
     </tr>
   );
 }

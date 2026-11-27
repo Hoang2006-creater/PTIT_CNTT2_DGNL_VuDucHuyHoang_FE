@@ -1,7 +1,13 @@
 import React from 'react';
 import ProductRow from './ProductRow.jsx';
 
-export default function ProductTable({ products = [], categories = [] }) {
+export default function ProductTable({
+  products = [],
+  categories = [],
+  onEdit,
+  onDelete,
+  deletingId = null,
+}) {
   return (
     <div className="card">
       <table className="table">
@@ -18,7 +24,14 @@ export default function ProductTable({ products = [], categories = [] }) {
         </thead>
         <tbody>
           {products.map((product) => (
-            <ProductRow key={product.id} product={product} categories={categories} />
+            <ProductRow
+              key={product.id}
+              product={product}
+              categories={categories}
+              onEdit={onEdit}
+              onDelete={onDelete}
+              deleting={deletingId === product.id}
+            />
           ))}
         </tbody>
       </table>
